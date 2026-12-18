@@ -11,7 +11,7 @@ router.post('/register', async (req, res) => {
     password,
     options: {
       data: { display_name: name },
-      emailRedirectTo: 'http://localhost:3000/login.html'
+      emailRedirectTo: `${process.env.SITE_URL || 'http://localhost:3000'}/login.html`
     }
   })
   if (error)
